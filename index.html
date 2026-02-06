@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScholarLink - Empowering the Future</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* --- DESIGN SYSTEM --- */
+        :root {
+            --bg-color: #F5F5F7; /* Apple Light Gray */
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --text-primary: #1D1D1F; /* Apple Charcoal */
+            --text-secondary: #86868B;
+            --accent-blue: #4285F4; /* Google Blue */
+            --accent-green: #34A853;
+            --accent-red: #EA4335;
+            --glass-border: 1px solid rgba(255, 255, 255, 0.5);
+            --shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+            --radius-lg: 28px;
+            --radius-md: 16px;
+        }
+
+        /* --- RESET --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 { letter-spacing: -0.02em; }
+        
+        button { font-family: inherit; }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .glass {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: var(--glass-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .section-padding { padding: 120px 0; }
+        
+        .badge {
+            display: inline-block;
+            background: rgba(66, 133, 244, 0.1);
+            color: var(--accent-blue);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 900px;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .nav-logo { font-weight: 800; display: flex; align-items: center; gap: 8px; font-size: 1.1rem; }
+        .nav-logo i { color: var(--accent-blue); font-size: 1.4rem; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            margin-left: 24px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--accent-blue); }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #1D1D1F 0%, #454545 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, background 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-primary:hover { transform: scale(1.05); background: #3367D6; }
+
+        /* --- CARDS GRID --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            padding: 40px;
+            transition: transform 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-8px); }
+        
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-blue);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* --- PHONE MOCKUP SECTION --- */
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .iphone {
+            background: #fff;
+            border: 8px solid #222;
+            border-radius: 40px;
+            height: 600px;
+            width: 320px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+        .screen {
+            background: #F2F4F8;
+            height: 100%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .app-msg {
+            background: white;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .app-msg.blue { background: var(--accent-blue); color: white; }
+
+        /* --- QUIZ SECTION --- */
+        #quiz-section {
+            background: linear-gradient(135deg, var(--accent-blue), #2D58E8);
+            color: white;
+            border-radius: 32px;
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-box {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 24px;
+            max-width: 650px;
+            margin: 40px auto 0;
+            padding: 40px;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .quiz-btn {
+            background: white;
+            color: var(--accent-blue);
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .quiz-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .quiz-btn:disabled { opacity: 0.7; cursor: default; transform: none; }
+        
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 100px;
+            margin-bottom: 24px;
+        }
+        .progress-bar { height: 100%; background: white; width: 0%; border-radius: 100px; transition: width 0.3s; }
+
+        /* --- BENTO GRID --- */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            grid-template-rows: 300px 300px;
+            gap: 24px;
+        }
+        .bento-item { padding: 40px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;}
+        .bento-tall { grid-row: span 2; background: #1D1D1F; color: white; }
+        .bento-img {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; opacity: 0.6; z-index: 0;
+        }
+        .bento-content { position: relative; z-index: 1; }
+
+        /* --- ANIMATION --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .split-layout { grid-template-columns: 1fr; text-align: center; }
+            .iphone { display: none; } /* Hide phone on small screens to save space */
+            .bento-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+            .quiz-options { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="glass">
+        <div class="nav-logo">
+            <i class="ph ph-graduation-cap"></i> ScholarLink
+        </div>
+        <div class="nav-links">
+            <a href="#problem">The Reality</a>
+            <a href="#solution">Solution</a>
+            <a href="#quiz-section">Quiz</a>
+            <a href="#impact">Impact</a>
+        </div>
+        <a href="#join" class="btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">Get Started</a>
+    </nav>
+
+    <section class="hero container reveal">
+        <div class="badge">Project Proposal</div>
+        <h1>Building a Scholarship Web App<br>to Empower Filipino Students</h1>
+        <p>Connecting Students, Scholarships, and Sponsors in one unified platform.</p>
+        <div style="display: flex; gap: 16px; justify-content: center;">
+            <a href="#solution" class="btn-primary">View Proposal</a>
+            <button class="glass" style="padding: 14px 32px; border-radius: 100px; border: none; font-weight: 600; cursor: pointer;">Learn More</button>
+        </div>
+    </section>
+
+    <section id="problem" class="container section-padding">
+        <div class="reveal" style="text-align: center; margin-bottom: 60px;">
+            <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 16px;">The Reality of Education</h2>
+            <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">In the Philippines, poverty remains a major barrier. Talented students stop studying simply due to a lack of support.</p>
+        </div>
+
+        <div class="grid-3 reveal">
+            <div class="glass feature-card">
+                <div class="icon-box"><i class="ph ph-currency-dollar"></i></div>
+                <h3>Financial Struggle</h3>
+                <p style="color: var(--text-secondary); margin-top: 10px;">High tuition and daily expenses force students to drop out despite their potential.</p>
+            </div>
+            <div class="glass feature-card">
+                <div class="icon-box"><i class="ph ph-list-magnifying-glass"></i></div>
+                <h3>Scattered Data</h3>
+                <p style="color: var(--text-secondary); margin-top: 10px;">Scholarships are hidden in random posts. Students don't know where to start.</p>
+            </div>
+            <div class="glass feature-card">
+                <div class="icon-box"><i class="ph ph-user-focus"></i></div>
+                <h3>Sponsor Disconnect</h3>
+                <p style="color: var(--text-secondary); margin-top: 10px;">Sponsors want to help but struggle to find and verify deserving students.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="solution" class="container section-padding">
+        <div class="split-layout">
+            <div class="reveal">
+                <div class="badge">Our Proposal</div>
+                <h2 style="font-size: 3rem; font-weight: 800; margin-bottom: 24px;">A Unified Scholarship Marketplace</h2>
+                <p style="margin-bottom: 30px; font-size: 1.1rem; color: var(--text-secondary);">
+                    We propose a web app where students create profiles, sponsors post offers, and our system matches them based on needs and qualifications.
+                </p>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 16px;">
+                    <li style="display: flex; gap: 12px; align-items: center; font-weight: 500;"><i class="ph ph-check-circle" style="color: var(--accent-blue);"></i> One platform for all scholarships</li>
+                    <li style="display: flex; gap: 12px; align-items: center; font-weight: 500;"><i class="ph ph-check-circle" style="color: var(--accent-blue);"></i> Automated matching system</li>
+                    <li style="display: flex; gap: 12px; align-items: center; font-weight: 500;"><i class="ph ph-check-circle" style="color: var(--accent-blue);"></i> Progress tracking for sponsors</li>
+                </ul>
+            </div>
+            
+            <div class="iphone reveal">
+                <div class="screen">
+                    <div style="font-weight: 800; display: flex; justify-content: space-between;">
+                        <span>ScholarLink</span> <i class="ph ph-list"></i>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <h4 style="color: #555;">Welcome, Maria</h4>
+                        <h2 style="font-size: 1.8rem;">3 New Matches</h2>
+                    </div>
+                    <div class="app-msg blue">
+                        <h3>STEM Grant 2024</h3>
+                        <p style="opacity: 0.9; font-size: 0.8rem; margin-top: 4px;">Full Tuition • Engineering</p>
+                        <div style="margin-top: 10px; background: rgba(255,255,255,0.2); padding: 4px 10px; display: inline-block; border-radius: 8px; font-size: 0.7rem;">98% Match</div>
+                    </div>
+                    <div class="app-msg">
+                        <h3>City Scholarship</h3>
+                        <p style="color: gray; font-size: 0.8rem;">Allowance Support</p>
+                    </div>
+                    <div class="app-msg">
+                        <h3>Private Donor</h3>
+                        <p style="color: gray; font-size: 0.8rem;">Books & Uniform</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz-section" class="container reveal">
+        <h2 style="font-size: 2.5rem;">🧠 Brain Break!</h2>
+        <p style="opacity: 0.9;">Let's pause and test your General Knowledge & Science skills.</p>
+
+        <div class="quiz-box">
+            <div class="progress-container"><div class="progress-bar" id="progress"></div></div>
+            
+            <div id="quiz-content">
+                <h3 id="question-text" style="font-size: 1.5rem; margin-bottom: 10px;">Loading Question...</h3>
+                <div class="quiz-options" id="options-container">
+                    </div>
+                <div id="feedback" style="margin-top: 20px; font-weight: 700; min-height: 24px;"></div>
+                <button id="next-btn" class="quiz-btn" style="background: rgba(0,0,0,0.2); color: white; width: 100%; margin-top: 20px; display: none;">Next Question &rarr;</button>
+            </div>
+
+            <div id="score-card" style="display: none;">
+                <h2 style="font-size: 3rem;">🎉</h2>
+                <h3 style="margin: 20px 0;">Quiz Complete!</h3>
+                <p id="final-score" style="font-size: 1.2rem; margin-bottom: 20px;"></p>
+                <button onclick="startQuiz()" class="quiz-btn">Play Again</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="impact" class="container section-padding">
+        <div class="reveal" style="text-align: center; margin-bottom: 60px;">
+            <h2 style="font-size: 2.5rem; font-weight: 700;">Long-Term Impact</h2>
+            <p style="color: var(--text-secondary);">Creating a future where education is accessible to all.</p>
+        </div>
+
+        <div class="bento-grid reveal">
+            <div class="glass bento-item bento-tall">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=1000" class="bento-img" alt="Students">
+                <div class="bento-content">
+                    <h3>Breaking the Cycle</h3>
+                    <p style="opacity: 0.8; margin-top: 8px;">Education is the most effective way to reduce poverty. We are building a stronger, educated workforce.</p>
+                </div>
+            </div>
+            <div class="glass bento-item">
+                <div class="icon-box"><i class="ph ph-users-three"></i></div>
+                <h3>For Sponsors</h3>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;">Direct impact, transparent tracking, and social responsibility.</p>
+            </div>
+            <div class="glass bento-item">
+                <div class="icon-box"><i class="ph ph-globe-hemisphere-east"></i></div>
+                <h3>Nationwide Scale</h3>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;">Starting local, but designed to scale across the entire Philippines.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 80px 0; border-top: 1px solid #ddd; margin-top: 80px;">
+        <div class="container">
+            <h2 style="margin-bottom: 20px;">Ready to make a difference?</h2>
+            <div style="display: flex; gap: 16px; justify-content: center; margin-bottom: 40px;">
+                <button class="btn-primary">I'm a Student</button>
+                <button class="glass" style="padding: 14px 32px; border-radius: 100px; border: 1px solid #ccc; font-weight: 600; cursor: pointer;">I'm a Sponsor</button>
+            </div>
+            <p style="font-size: 0.9rem; color: #888;">© 2024 ScholarLink Proposal. Designed for the Philippines.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        // --- 10 QUESTION QUIZ ENGINE ---
+        const questions = [
+            { q: "What is the powerhouse of the cell?", a: "Mitochondria", opts: ["Nucleus", "Mitochondria", "Ribosome", "Cytoplasm"] },
+            { q: "Which planet is closest to the Sun?", a: "Mercury", opts: ["Venus", "Mars", "Mercury", "Earth"] },
+            { q: "What is the chemical symbol for Gold?", a: "Au", opts: ["Ag", "Au", "Fe", "Go"] },
+            { q: "How many bones are in the adult human body?", a: "206", opts: ["206", "300", "150", "215"] },
+            { q: "What gas do plants absorb from the atmosphere?", a: "Carbon Dioxide", opts: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Helium"] },
+            { q: "What is the hardest natural substance on Earth?", a: "Diamond", opts: ["Gold", "Iron", "Diamond", "Platinum"] },
+            { q: "At what temperature does water boil (Celsius)?", a: "100°C", opts: ["90°C", "100°C", "110°C", "212°C"] },
+            { q: "What galaxy is Earth located in?", a: "Milky Way", opts: ["Andromeda", "Milky Way", "Whirlpool", "Triangulum"] },
+            { q: "Who developed the theory of relativity?", a: "Albert Einstein", opts: ["Isaac Newton", "Albert Einstein", "Nikola Tesla", "Galileo"] },
+            { q: "What is the largest organ in the human body?", a: "Skin", opts: ["Liver", "Heart", "Skin", "Lungs"] }
+        ];
+
+        let currentIdx = 0;
+        let score = 0;
+
+        function startQuiz() {
+            currentIdx = 0;
+            score = 0;
+            document.getElementById("score-card").style.display = "none";
+            document.getElementById("quiz-content").style.display = "block";
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const data = questions[currentIdx];
+            document.getElementById("question-text").innerText = `${currentIdx + 1}. ${data.q}`;
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+            document.getElementById("feedback").innerText = "";
+            document.getElementById("next-btn").style.display = "none";
+            
+            // Update bar
+            document.getElementById("progress").style.width = `${((currentIdx) / questions.length) * 100}%`;
+
+            data.opts.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.className = "quiz-btn";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(opt, data.a, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selected, correct, btnElement) {
+            // Disable all buttons
+            const allBtns = document.querySelectorAll(".quiz-options button");
+            allBtns.forEach(b => b.disabled = true);
+
+            const feedback = document.getElementById("feedback");
+
+            if(selected === correct) {
+                score++;
+                btnElement.style.background = "#34A853"; // Green
+                btnElement.style.color = "white";
+                feedback.innerText = "Correct! 🎉";
+            } else {
+                btnElement.style.background = "#EA4335"; // Red
+                btnElement.style.color = "white";
+                feedback.innerText = `Oops! The answer was ${correct}.`;
+            }
+
+            document.getElementById("next-btn").style.display = "inline-block";
+        }
+
+        document.getElementById("next-btn").onclick = () => {
+            currentIdx++;
+            if(currentIdx < questions.length) {
+                loadQuestion();
+            } else {
+                showScore();
+            }
+        };
+
+        function showScore() {
+            document.getElementById("quiz-content").style.display = "none";
+            document.getElementById("score-card").style.display = "block";
+            document.getElementById("progress").style.width = "100%";
+            document.getElementById("final-score").innerText = `You scored ${score} out of ${questions.length}`;
+            if(score > 6) triggerConfetti();
+        }
+
+        // Initialize
+        startQuiz();
+
+        // Confetti Effect
+        function triggerConfetti() {
+            const colors = ['#fff', '#FFD700', '#4285F4'];
+            for(let i=0; i<40; i++) {
+                const c = document.createElement("div");
+                c.style.position = "absolute";
+                c.style.left = Math.random()*100 + "%";
+                c.style.top = "-10px";
+                c.style.width = "8px";
+                c.style.height = "8px";
+                c.style.background = colors[Math.floor(Math.random()*colors.length)];
+                c.style.transition = "all 2s ease";
+                document.getElementById("quiz-section").appendChild(c);
+                setTimeout(() => {
+                    c.style.top = "100%";
+                    c.style.transform = "rotate(720deg)";
+                    c.style.opacity = 0;
+                }, 50);
+            }
+        }
+    </script>
+</body>
+</html>
